@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ceny za dopravu</title>
+  <meta name="theme-color" content="#3b5bfd">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Doprava">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Ceny za dopravu</h1>
+      <p class="subtitle">Vyberte dopravce, zadejte cenu zásilky a zapište.</p>
+    </header>
+
+    <section class="card">
+      <div class="carriers" id="carriers" role="radiogroup" aria-label="Dopravce"></div>
+
+      <div class="mode" role="group" aria-label="Způsob zadání ceny">
+        <button type="button" class="active" data-mode="unit" aria-pressed="true">Cena za zásilku</button>
+        <button type="button" data-mode="total" aria-pressed="false">Celková cena</button>
+      </div>
+
+      <div class="row">
+        <div class="col count-col">
+          <label class="field" for="count">Počet</label>
+          <input id="count" type="number" inputmode="numeric" min="1" step="1" value="1">
+        </div>
+        <div class="col">
+          <label class="field" for="price" id="priceLabel">Cena za jednu zásilku (Kč)</label>
+          <input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="např. 89">
+        </div>
+      </div>
+      <p id="preview" class="preview"></p>
+
+      <div class="actions">
+        <button id="addBtn" class="btn primary">Zapsat</button>
+        <button id="summaryBtn" class="btn secondary">Souhrn</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="summary" class="card summary" hidden>
+      <h2>Souhrn</h2>
+      <div class="total">
+        <span>Celková cena</span>
+        <strong id="totalPrice"></strong>
+        <small id="totalCount"></small>
+      </div>
+      <ul id="breakdown" class="breakdown"></ul>
+      <div class="actions">
+        <button id="clearBtn" class="btn danger">Vyčistit</button>
+        <button id="saveBtn" class="btn primary">Uložit</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
